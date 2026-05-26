@@ -1,0 +1,14 @@
+services:
+  mcp:
+    build: .
+    image: openfoodfacts-remote-mcp:latest
+    container_name: openfoodfacts-remote-mcp
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      AUTH_TOKEN: ${AUTH_TOKEN:-}
+      OFF_USER_AGENT: ${OFF_USER_AGENT:-openfoodfacts-remote-mcp/0.1 (+https://github.com/)}
+      OFF_COUNTRY: ${OFF_COUNTRY:-world}
+      OFF_LANGUAGE: ${OFF_LANGUAGE:-fr}
