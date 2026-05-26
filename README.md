@@ -106,6 +106,31 @@ Omit `headers` when `AUTH_TOKEN` is not configured server-side.
 
 Most clients accept a `streamable-http` (or `http`) transport pointing at `/mcp`. Refer to your client's docs and pass the bearer token via headers if you set one.
 
+## Claude Code skill (optional)
+
+A companion **Claude Code skill** ships in [`skill/openfoodfacts/`](./skill/openfoodfacts/). It teaches Claude when to pick which tool, how to read the Open Food Facts taxonomy filters (`en:organic`, `nutriscore_grade: a`, …), and how to format scores for the user.
+
+Install it with one command:
+
+```bash
+# Install for your user (recommended) — no clone needed
+curl -fsSL https://raw.githubusercontent.com/cldt-fr/openfoodfact-remote-mcp/main/skill/install.sh | bash
+
+# Or, from a local clone
+./skill/install.sh
+
+# Or, scope it to the current project only
+SCOPE=project ./skill/install.sh
+```
+
+The script copies `SKILL.md` to `~/.claude/skills/openfoodfacts/` (user scope) or `./.claude/skills/openfoodfacts/` (project scope). Restart Claude Code to pick it up.
+
+The skill *uses* the MCP tools — make sure the server is connected first:
+
+```bash
+claude mcp add openfoodfacts http://localhost:3000/mcp --transport http
+```
+
 ## Smoke-testing the server
 
 Initialize the session:
